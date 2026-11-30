@@ -92,6 +92,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pg.cov .orn{color:var(--blush);opacity:.8;margin:calc(var(--w)*.04px) auto;width:60%}
 .dots{display:flex;gap:calc(var(--w)*.03px);justify-content:center;color:var(--blush);margin-top:calc(var(--w)*.05px)}
 .dots svg{width:calc(var(--w)*.045px);height:calc(var(--w)*.045px)}
+
+/* book realism */
+.tilt{transform:rotateX(9deg);transform-style:preserve-3d}
+.bk{filter:none!important}
+.floor{position:absolute;left:0;right:0;bottom:calc(var(--w)*-.075px);height:calc(var(--w)*.14px);background:radial-gradient(50% 50% at 50% 50%,rgba(38,48,43,.42),rgba(38,48,43,0) 72%);filter:blur(calc(var(--w)*.012px));transition:left .9s var(--ease),right .9s var(--ease);pointer-events:none;z-index:-1}
+.bk[data-s="0"] .floor{left:50%}
+.bk[data-s="3"] .floor{right:50%}
+.edge{position:absolute;top:calc(var(--w)*.006px);height:calc(100% - var(--w)*.012px);width:calc(var(--w)*.018px);transition:opacity .35s .7s;pointer-events:none}
+.edge.r{left:100%;background:repeating-linear-gradient(90deg,#f6f1e9 0 1px,#d8d0c2 1px 2px);border-radius:0 3px 3px 0;box-shadow:2px 0 4px -1px rgba(38,48,43,.35)}
+.edge.l{right:100%;background:repeating-linear-gradient(270deg,#f6f1e9 0 1px,#d8d0c2 1px 2px);border-radius:3px 0 0 3px;box-shadow:-2px 0 4px -1px rgba(38,48,43,.35)}
+.bk[data-s="0"] .edge.l,.bk[data-s="3"] .edge.r{opacity:0;transition-delay:0s}
+.stack .edge.r{left:100%;opacity:1}
+/* hard cover: boards overhang the pages a little */
+.board{top:calc(var(--w)*-.012px);height:calc(100% + var(--w)*.024px);width:calc(50% + var(--w)*.014px);border-radius:0 10px 10px 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.leaf.l0 .face.front{top:calc(var(--w)*-.012px);bottom:calc(var(--w)*-.012px);right:calc(var(--w)*-.014px);height:auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(0,0,0,.25)}
+.leaf.l0 .face.front::after{background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,0) 2.5%,rgba(255,255,255,.07) 3.6%,rgba(0,0,0,.18) 5.5%,rgba(0,0,0,0) 10%)}
+.leaf.l2 .face.back{top:calc(var(--w)*-.012px);bottom:calc(var(--w)*-.012px);left:calc(var(--w)*-.014px);height:auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+/* stronger gutter */
+.face.front::after{background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.08) 4%,rgba(0,0,0,0) 14%)}
+.face.back::after{background:linear-gradient(270deg,rgba(0,0,0,.28),rgba(0,0,0,.08) 4%,rgba(0,0,0,0) 14%)}
+/* shade that sweeps across a page while it turns */
+.leaf.turning .face::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;animation:shade 1s ease-in-out;background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.2) 50%,rgba(255,255,255,.3) 76%,rgba(0,0,0,0) 100%)}
+@keyframes shade{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.leaf.turning .face::before{animation:none}.tilt{transform:none}}
 @media (prefers-reduced-motion:reduce){.leaf,.bk,.sp{transition:none!important}}
 </style>
 </head>
@@ -139,13 +163,13 @@ function build(){
   stage.style.setProperty('--w',w);
   leaves=[];sps=[];s=0;p=0;
   if(mq.matches){
-    var h='<div class="stack" style="--w:'+w+'">';
+    var h='<div class="stack" style="--w:'+w+'"><div class="edge r"></div>';
     pg.forEach(function(x){h+='<div class="sp">'+x+'</div>'});
     stage.innerHTML=h+'</div>';sps=[].slice.call(stage.querySelectorAll('.sp'));
   }else{
-    var h2='<div class="bk" id="bk" style="--w:'+w+'"><div class="board"></div>';
-    for(var i=0;i<3;i++)h2+='<div class="leaf"><div class="face front">'+pg[i*2]+'</div><div class="face back">'+pg[i*2+1]+'</div></div>';
-    stage.innerHTML=h2+'</div>';leaves=[].slice.call(stage.querySelectorAll('.leaf'));
+    var h2='<div class="tilt"><div class="bk" id="bk" data-s="0" style="--w:'+w+'"><div class="floor"></div><div class="edge l"></div><div class="edge r"></div><div class="board"></div>';
+    for(var i=0;i<3;i++)h2+='<div class="leaf'+(i===0?' l0':i===2?' l2':'')+'"><div class="face front">'+pg[i*2]+'</div><div class="face back">'+pg[i*2+1]+'</div></div>';
+    stage.innerHTML=h2+'</div></div>';leaves=[].slice.call(stage.querySelectorAll('.leaf'));
     stage.querySelector('#bk').addEventListener('click',function(e){
       var r=this.getBoundingClientRect();go(e.clientX>r.left+r.width/2?1:-1);
     });
@@ -161,7 +185,7 @@ function render(){
     leaves.forEach(function(l,i){l.classList.toggle('flipped',i<s);l.style.zIndex=i<s?i+1:20-i});
     var bk=document.getElementById('bk'),W=parseFloat(stage.style.getPropertyValue('--w'));
     bk.style.transform='translateX('+(s===0?-W/2:s===3?W/2:0)+'px)';
-    bk.querySelector('.board').classList.toggle('hide',s===3);
+    bk.querySelector('.board').classList.toggle('hide',s===3);bk.setAttribute('data-s',s);
     pos.textContent=NAMES_D[s];
   }
   prev.disabled=idx===0;next.disabled=idx===last;
@@ -171,7 +195,7 @@ function go(d){
   var last=mq.matches?5:3,k=mq.matches?p:s,n=k+d;
   if(n<0||n>last)return;
   busy=true;
-  if(mq.matches)p=n;else{leaves[d>0?k:n].style.zIndex=30;s=n}
+  if(mq.matches)p=n;else{var lf=leaves[d>0?k:n];lf.style.zIndex=30;if(!reduce){lf.classList.add('turning');setTimeout(function(){lf.classList.remove('turning')},1000)}s=n}
   render();
   setTimeout(function(){busy=false;if(!mq.matches)render()},reduce?0:1000);
 }
