@@ -25,7 +25,7 @@ function onKeepsakeEdit(e) {
   if (range.getValue() !== true) return;
   const row = range.getRow();
   const fail = (msg) => { range.setValue(false); sh.getRange(row, C.status).setValue('Not built: ' + msg); };
-  const v = sh.getRange(row, 1, 1, 16).getValues()[0];
+  const v = sh.getRange(row, 1, 1, 16).getDisplayValues()[0];
   const get = (k) => String(v[C[k] - 1] || '').trim();
 
   const need = ['id', 'names', 'label', 'date', 'title', 'p1', 'quote', 'type', 'shelf'];
