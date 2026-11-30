@@ -28,6 +28,7 @@ os.makedirs(out)
 
 photos_dir = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(src)), d['photos_dir']))
 web = []
+shapes = []
 for i, f in enumerate(d['photos'], 1):
     name = 'photo-%d.jpg' % i
     # sips converts HEIC/PNG/JPEG to a 1000px JPEG and applies the orientation
@@ -35,11 +36,16 @@ for i, f in enumerate(d['photos'], 1):
                            os.path.join(photos_dir, f), '--out', os.path.join(out, name)],
                           stdout=subprocess.DEVNULL)
     web.append(name)
+    # shape of the finished photo: p tall, l wide, s about square (used to pick the photo page layout)
+    dims = subprocess.check_output(['sips', '-g', 'pixelWidth', '-g', 'pixelHeight', os.path.join(out, name)]).decode()
+    w, h = [int(l.split(':')[1]) for l in dims.splitlines() if 'pixel' in l][:2]
+    shapes.append('p' if h > w * 1.15 else 'l' if w > h * 1.15 else 's')
 
 data = {k: d[k] for k in ('names', 'label', 'date_label', 'title', 'paras', 'pull_quote')}
 # note = the standard line for the event type plus one personal sentence; a plain "note" still works
 data['note'] = d.get('note') or (d.get('note_base', '') + ' ' + d.get('note_personal', '')).strip()
 data['photos'] = web
+data['shapes'] = shapes
 html = open(os.path.join(here, 'template.html')).read()
 html = html.replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
 html = html.replace('__TITLE__', d['title'].replace('<', ''))

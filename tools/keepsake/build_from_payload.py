@@ -10,6 +10,15 @@ root = os.path.abspath(os.path.join(here, '..', '..'))
 raw = open(sys.argv[1]).read() if len(sys.argv) > 1 else os.environ['STORY']
 p = json.loads(raw)
 
+if p.get('action') == 'remove':
+    import shutil
+    tok = p.get('token', '')
+    if not re.fullmatch(r'[a-z0-9]{10}', tok): sys.exit('bad token')
+    shutil.rmtree(os.path.join(root, 'site', 'k', tok), ignore_errors=True)
+    subprocess.check_call([sys.executable, os.path.join(here, 'add_to_shelf.py'), '--remove', tok], cwd=root)
+    print('removed', tok)
+    sys.exit(0)
+
 def need(k):
     v = p.get(k)
     if not v: sys.exit('missing field: ' + k)
@@ -22,7 +31,8 @@ for k in ('names', 'label', 'date_label', 'title', 'pull_quote', 'note', 'shelf_
     need(k)
 paras = need('paras')
 photos = need('photos')
-if not isinstance(paras, list) or not isinstance(photos, list) or len(photos) > 6: sys.exit('bad paras/photos')
+if not isinstance(paras, list) or not isinstance(photos, list): sys.exit('bad paras/photos')
+photos = photos[:4]   # the book shows 4 photos at most; extra uploads are never downloaded or saved
 
 hosts = {'storage.tally.so'} | set(filter(None, os.environ.get('KEEPSAKE_ALLOW_HOSTS', '').split(',')))
 work = tempfile.mkdtemp()
@@ -45,5 +55,8 @@ json.dump(story, open(sp, 'w'))
 
 env = dict(os.environ, KEEPSAKE_TOKEN=token, KEEPSAKE_OUT=os.path.join(root, 'site', 'k'))
 subprocess.check_call([sys.executable, os.path.join(here, 'build.py'), sp], env=env)
-subprocess.check_call([sys.executable, os.path.join(here, 'add_to_shelf.py'), token, p['shelf_name'], p['type']], cwd=root)
+if p.get('preview'):
+    print('preview only: not added to the shelf')
+else:
+    subprocess.check_call([sys.executable, os.path.join(here, 'add_to_shelf.py'), token, p['shelf_name'], p['type']], cwd=root)
 print('ok', token)
