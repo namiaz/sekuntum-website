@@ -1,0 +1,27 @@
+name: Build keepsake
+# Started by the Google Sheet when "Customer approved" is ticked.
+on:
+  repository_dispatch:
+    types: [build-keepsake]
+permissions:
+  contents: write
+concurrency:
+  group: build-keepsake
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: macos-latest   # build.py uses sips to convert HEIC photos
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the book and add it to the shelf
+        env:
+          STORY: ${{ github.event.client_payload.story }}
+        run: python3 tools/keepsake/build_from_payload.py
+      - name: Publish
+        run: |
+          git config user.name "sekuntum-bot"
+          git config user.email "sekuntum-bot@users.noreply.github.com"
+          git add site/k site/index.html
+          git commit -m "Keepsake: new approved story"
+          git pull --rebase origin main
+          git push origin HEAD:main
