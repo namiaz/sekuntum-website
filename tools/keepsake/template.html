@@ -68,6 +68,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pg .photos .ph:first-child{grid-column:span 2}
 .pg.one .photos{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
 .pg.one .photos .ph:first-child{grid-column:auto}
+.pg .photos.two-cols{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
+.pg .photos.two-cols .ph:first-child{grid-column:auto}
+.pg .photos.two-rows{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+.pg .photos.two-rows .ph:first-child{grid-column:auto}
+.pg .photos.tall3{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+.pg .photos.tall3 .ph:first-child{grid-column:1;grid-row:1/3}
 
 /* decoration */
 .pg{background-color:var(--ivory);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .25 0 0 0 0 .22 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -138,6 +144,7 @@ var s=0,p=0,leaves=[],sps=[],busy=false;
 
 function pages(){
   var paras=D.paras.map(function(t){return '<p>'+esc(t)+'</p>'}).join('');
+  var n=Math.min(D.photos.length,3),sh=D.shapes||[],lay=n===2?(sh[0]==='p'?'two-cols':'two-rows'):(n===3&&sh[0]==='p'?'tall3':'');
   var ph=D.photos.slice(0,3).map(function(f,i){return '<div class="ph" style="--bg:url(\''+esc(f)+'\')"><img src="'+esc(f)+'" alt="Photo '+(i+1)+' from the story" '+(i?'loading="lazy"':'')+'></div>'}).join('');
   var ORN='<div class="orn" aria-hidden="true">'+BLOOM+'</div>';
   var WM='<div class="wm" aria-hidden="true">'+BLOOM+'</div>';
@@ -147,7 +154,7 @@ function pages(){
    /* 0 cover */ '<div class="pg dark cov">'+BLOOM.replace('<svg','<svg class="big"')+'<div class="center"><h3 style="font-size:calc(var(--w)*.11px);margin:0">'+esc(D.names)+'</h3><div class="orn" aria-hidden="true">'+BLOOM+'</div><div class="label">'+esc(D.label)+'</div></div><div class="bot smp" style="text-align:center">A Sekuntum keepsake</div></div>',
    /* 1 title */ '<div class="pg wash">'+WM+'<div class="label">'+esc(D.label)+'</div><div class="center"><span class="qm" aria-hidden="true">&ldquo;</span><p class="pull">'+esc(D.pull_quote)+'</p>'+ORN+'</div><div class="bot smp" style="text-align:center">'+esc(D.names)+'<br>'+esc(D.date_label)+'</div>'+fol(1)+'</div>',
    /* 2 story */ '<div class="pg story">'+WM+'<div class="label">The story</div><h3>'+esc(D.title)+'</h3>'+ORN+paras+fol(2)+'</div>',
-   /* 3 moments */ '<div class="pg'+(D.photos.length===1?' one':'')+'">'+WM2+'<div class="label">Favourite moments</div><div class="photos">'+ph+'</div>'+fol(3)+'</div>',
+   /* 3 moments */ '<div class="pg'+(D.photos.length===1?' one':'')+'">'+WM2+'<div class="label">Favourite moments</div><div class="photos '+lay+'">'+ph+'</div>'+fol(3)+'</div>',
    /* 4 note */ '<div class="pg wash">'+WM+'<div class="label">A note from Sekuntum</div><h3>Thank you for letting us <em>keep it.</em></h3>'+ORN+'<p>'+esc(D.note)+'</p><div class="hand">Sekuntum</div>'+fol(4)+'</div>',
    /* 5 end */ '<div class="pg dark"><div class="center">'+BLOOM+'<h3 style="margin-top:calc(var(--w)*.05px)">Every story deserves to be <em>remembered.</em></h3><p class="smp">sekuntum.my</p><div class="dots" aria-hidden="true">'+BLOOM+BLOOM+BLOOM+'</div></div></div>'
   ];

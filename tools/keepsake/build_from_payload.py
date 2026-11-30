@@ -10,6 +10,15 @@ root = os.path.abspath(os.path.join(here, '..', '..'))
 raw = open(sys.argv[1]).read() if len(sys.argv) > 1 else os.environ['STORY']
 p = json.loads(raw)
 
+if p.get('action') == 'remove':
+    import shutil
+    tok = p.get('token', '')
+    if not re.fullmatch(r'[a-z0-9]{10}', tok): sys.exit('bad token')
+    shutil.rmtree(os.path.join(root, 'site', 'k', tok), ignore_errors=True)
+    subprocess.check_call([sys.executable, os.path.join(here, 'add_to_shelf.py'), '--remove', tok], cwd=root)
+    print('removed', tok)
+    sys.exit(0)
+
 def need(k):
     v = p.get(k)
     if not v: sys.exit('missing field: ' + k)

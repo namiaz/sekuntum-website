@@ -10,3 +10,5 @@
    The Status cell says what happened and the Link cell gets the book address.
 
 Ticking publishes the book to a public address, so only tick after the customer has said yes.
+
+To take a book down, tick **Remove from site** on its row and confirm. The page and its shelf slot are removed in about 3 minutes.

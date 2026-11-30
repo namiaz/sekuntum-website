@@ -24,3 +24,5 @@ tick, runs `build_from_payload.py` (downloads the photos from Tally only, builds
 chosen in the sheet) and `add_to_shelf.py` (adds the book to the homepage shelf), then commits to `main`.
 Both scripts are safe to run twice for the same token.
 `import_tally.py` is the manual route: it turns a Tally CSV export into draft story files.
+`build_from_payload.py` also handles `{"action":"remove","token":"..."}`: it deletes `site/k/<token>/` and takes the book off the shelf (`add_to_shelf.py --remove`).
+Photo frames pick a layout from each photo's shape, so tall photos get tall frames and nothing is cropped.
