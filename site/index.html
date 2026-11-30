@@ -74,6 +74,12 @@ header{position:sticky;top:0;z-index:30;background:rgba(250,246,240,.94);backdro
 .nav nav a:not(.btn){font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .nav .btn{padding:14px 22px;min-height:44px;font-size:11px}
 
+.menu{display:none;width:44px;height:44px;border:1.5px solid var(--forest);border-radius:50%;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none}
+.menu span{display:block;width:16px;height:1.5px;background:var(--forest);transition:transform .3s var(--ease)}
+header.open .menu span:first-child{transform:translateY(3.25px) rotate(45deg)}
+header.open .menu span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+.mpanel{display:none}
+
 /* hero */
 .hero{min-height:calc(100svh - 76px);display:flex;align-items:center;padding:clamp(32px,5vw,64px) 0}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,80px);align-items:center;width:100%}
@@ -374,6 +380,12 @@ footer a{margin-left:24px}
 @media (max-width:520px){.shelf{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.slot.book{padding:8px 6px 8px 10px}.slot.book .nm{font-size:8px}}
 @media (max-width:640px){.fifty .cta .btn{width:100%;justify-content:center}}
 
+@media (max-width:520px){
+  .nav img{height:34px}
+  .nav .btn{padding:12px 14px}
+  .nav .btn .ar{display:none}
+}
+
 /* responsive */
 @media (max-width:1100px){
   .pkgs{grid-template-columns:repeat(2,1fr)}
@@ -382,6 +394,12 @@ footer a{margin-left:24px}
 }
 @media (max-width:900px){
   .nav nav a:not(.btn){display:none}
+  .nav{gap:12px}
+  .nav nav{margin-left:auto}
+  .menu{display:flex}
+  header.open .mpanel{display:grid;position:absolute;left:0;right:0;top:100%;background:var(--ivory);border-bottom:1px solid rgba(51,65,58,.12);padding:6px var(--gutter) 14px;box-shadow:0 18px 24px -18px rgba(38,48,43,.35)}
+  .mpanel a{padding:17px 0;border-bottom:1px solid rgba(51,65,58,.1);font:600 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+  .mpanel a:last-child{border-bottom:0}
   .hero{min-height:0}
   .hero-grid,.corp-top,.add-grid,.req-grid,.faq-grid,.print-grid{grid-template-columns:1fr}
   .hero .vid{aspect-ratio:1/1;max-height:460px}
@@ -457,14 +475,30 @@ footer a{margin-left:24px}
     <a href="#top" aria-label="Sekuntum Photobooth, home"><img src="assets/logo/sekuntum-logo-horizontal-compact-forest.svg" alt="sekuntum photobooth" width="146" height="40"></a>
     <nav aria-label="Main">
       <a class="ul" href="#stories">Stories</a>
-      <a class="ul" href="#designs">Designs</a>
       <a class="ul" href="#fifty">50 Stories</a>
+      <a class="ul" href="#designs">Designs</a>
       <a class="ul" href="#packages">Packages</a>
       <a class="ul" href="#faq">FAQ</a>
       <a class="btn" href="#request">Check your date <span class="ar">→</span></a>
     </nav>
+    <button class="menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mpanel"><span></span><span></span></button>
+  </div>
+  <div class="mpanel" id="mpanel">
+    <a href="#stories">Stories</a>
+    <a href="#fifty">50 Stories</a>
+    <a href="#designs">Designs</a>
+    <a href="#packages">Packages</a>
+    <a href="#faq">FAQ</a>
   </div>
 </header>
+<script>
+(function(){var h=document.getElementById('hdr'),b=document.getElementById('menuBtn'),p=document.getElementById('mpanel');
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(!h.contains(e.target))set(false)});})();
+</script>
 
 <main id="main">
 
@@ -556,6 +590,66 @@ footer a{margin-left:24px}
     <div class="reel-bar" aria-hidden="true"><i id="reelBar"></i></div>
   </div>
 </section>
+
+<!-- 50 STORIES -->
+<section class="fifty" id="fifty">
+  <div class="wrap fifty-grid">
+    <div>
+      <div class="label">50 Stories with Sekuntum · 2027</div>
+      <h2 class="serif">Every story deserves to be <em>remembered.</em></h2>
+      <p class="lead">Every celebration has a story. This year we're keeping 50 of them from the weddings, company dinners and school days we're part of. Booked with us? Yours could be one.</p>
+      <p class="keep"><b>What you get.</b> Every story we share comes with a keepsake: a short digital copy of your story, yours to keep. Nothing is posted until you've read it and said yes.</p>
+      <div class="cta">
+        <a class="btn" href="#request">Check your date <span class="ar">→</span></a>
+        <a class="btn ghost" href="#faq">How it works</a>
+      </div>
+    </div>
+    <ul class="f-types">
+      <li><span class="label">Stories of love</span><q>What is one little thing about your partner that you hope never changes?</q></li>
+      <li><span class="label">Stories of togetherness</span><q>What's one moment with your colleagues that you'll always remember?</q></li>
+      <li><span class="label">Stories of growing up</span><q>What is one school memory you wish you could experience again?</q></li>
+    </ul>
+  </div>
+  <div class="wrap fshelf">
+    <div class="fshelf-bar">
+      <div class="label">The shelf</div>
+      <p class="fcount"><span id="fN">0</span> of 50 stories shared · starting 1 January 2027</p>
+    </div>
+    <div class="shelf" id="shelf"></div>
+    <p class="fnote">A book appears here only after the family has read their story and said yes. Open one to read it, one page at a time.</p>
+  </div>
+</section>
+<div class="fov" id="fov" role="dialog" aria-modal="true" aria-label="Story book">
+  <button class="fclose" id="fclose" type="button" aria-label="Close book">×</button>
+  <div id="fstage"></div>
+</div>
+<script>
+(function(){
+var BOOKS=[
+ {n:1,names:'Adra Imani',theme:'blush',src:'/k/y9qqtdpk2o/'},
+ {n:2,names:'High School Bukit Mertajam',theme:'sage',src:'/k/8n56wechrc/'}
+];
+var BLOOM='<svg aria-hidden="true"><use href="#b"/></svg>';
+var shelf=document.getElementById('shelf'),ov=document.getElementById('fov'),stage=document.getElementById('fstage'),cb=document.getElementById('fclose'),opener=null;
+function pad(n){return n<10?'0'+n:''+n}
+for(var i=1;i<=50;i++){
+  var b=BOOKS.filter(function(x){return x.n===i})[0],el;
+  if(b){el=document.createElement('button');el.type='button';el.className='slot book t-'+b.theme;
+    el.setAttribute('aria-label','Open story '+i+': '+b.names);
+    el.innerHTML=BLOOM+'<span class="no">'+pad(i)+'</span><span class="nm">'+b.names+'</span>';
+    el.addEventListener('click',function(bk,e){return function(){open(bk,e)}}(b,el));
+  }else{el=document.createElement('div');el.className='slot empty';el.textContent=pad(i);el.setAttribute('aria-label','Story '+i+', not yet shared')}
+  shelf.appendChild(el);
+}
+document.getElementById('fN').textContent=BOOKS.length;
+function open(b,el){opener=el;ov.classList.add('on');document.body.style.overflow='hidden';
+  stage.innerHTML='<iframe src="'+b.src+'" title="Story book: '+b.names+'"></iframe>';cb.focus()}
+function close(){ov.classList.remove('on');document.body.style.overflow='';stage.innerHTML='';if(opener)opener.focus()}
+cb.addEventListener('click',close);
+ov.addEventListener('click',function(e){if(e.target===ov)close()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))close()});
+})();
+</script>
 
 <!-- WEDDINGS -->
 <section id="weddings">
@@ -697,66 +791,6 @@ footer a{margin-left:24px}
     </div>
   </div>
 </section>
-
-<!-- 50 STORIES -->
-<section class="fifty" id="fifty">
-  <div class="wrap fifty-grid">
-    <div>
-      <div class="label">50 Stories with Sekuntum · 2027</div>
-      <h2 class="serif">Every story deserves to be <em>remembered.</em></h2>
-      <p class="lead">Every celebration has a story. This year we're keeping 50 of them from the weddings, company dinners and school days we're part of. Booked with us? Yours could be one.</p>
-      <p class="keep"><b>What you get.</b> Every story we share comes with a keepsake: a short digital copy of your story, yours to keep. Nothing is posted until you've read it and said yes.</p>
-      <div class="cta">
-        <a class="btn" href="#request">Check your date <span class="ar">→</span></a>
-        <a class="btn ghost" href="#faq">How it works</a>
-      </div>
-    </div>
-    <ul class="f-types">
-      <li><span class="label">Stories of love</span><q>What is one little thing about your partner that you hope never changes?</q></li>
-      <li><span class="label">Stories of togetherness</span><q>What's one moment with your colleagues that you'll always remember?</q></li>
-      <li><span class="label">Stories of growing up</span><q>What is one school memory you wish you could experience again?</q></li>
-    </ul>
-  </div>
-  <div class="wrap fshelf">
-    <div class="fshelf-bar">
-      <div class="label">The shelf</div>
-      <p class="fcount"><span id="fN">0</span> of 50 stories shared · starting 1 January 2027</p>
-    </div>
-    <div class="shelf" id="shelf"></div>
-    <p class="fnote">A book appears here only after the family has read their story and said yes. Open one to read it, one page at a time.</p>
-  </div>
-</section>
-<div class="fov" id="fov" role="dialog" aria-modal="true" aria-label="Story book">
-  <button class="fclose" id="fclose" type="button" aria-label="Close book">×</button>
-  <div id="fstage"></div>
-</div>
-<script>
-(function(){
-var BOOKS=[
- {n:1,names:'Adra Imani',theme:'blush',src:'/k/y9qqtdpk2o/'},
- {n:2,names:'High School Bukit Mertajam',theme:'sage',src:'/k/8n56wechrc/'}
-];
-var BLOOM='<svg aria-hidden="true"><use href="#b"/></svg>';
-var shelf=document.getElementById('shelf'),ov=document.getElementById('fov'),stage=document.getElementById('fstage'),cb=document.getElementById('fclose'),opener=null;
-function pad(n){return n<10?'0'+n:''+n}
-for(var i=1;i<=50;i++){
-  var b=BOOKS.filter(function(x){return x.n===i})[0],el;
-  if(b){el=document.createElement('button');el.type='button';el.className='slot book t-'+b.theme;
-    el.setAttribute('aria-label','Open story '+i+': '+b.names);
-    el.innerHTML=BLOOM+'<span class="no">'+pad(i)+'</span><span class="nm">'+b.names+'</span>';
-    el.addEventListener('click',function(bk,e){return function(){open(bk,e)}}(b,el));
-  }else{el=document.createElement('div');el.className='slot empty';el.textContent=pad(i);el.setAttribute('aria-label','Story '+i+', not yet shared')}
-  shelf.appendChild(el);
-}
-document.getElementById('fN').textContent=BOOKS.length;
-function open(b,el){opener=el;ov.classList.add('on');document.body.style.overflow='hidden';
-  stage.innerHTML='<iframe src="'+b.src+'" title="Story book: '+b.names+'"></iframe>';cb.focus()}
-function close(){ov.classList.remove('on');document.body.style.overflow='';stage.innerHTML='';if(opener)opener.focus()}
-cb.addEventListener('click',close);
-ov.addEventListener('click',function(e){if(e.target===ov)close()});
-addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))close()});
-})();
-</script>
 
 <!-- PACKAGES -->
 <section id="packages">
