@@ -1,0 +1,7 @@
+# Customer stories, photos and generated pages never go in the repo.
+stories/
+out/
+tokens.json
+*.csv
+*.heic
+*.HEIC
