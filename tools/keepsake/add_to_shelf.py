@@ -33,8 +33,9 @@ body = m.group(1)
 if "/k/%s/" % token in body:
     print('already on the shelf'); sys.exit(0)
 nums = [int(x) for x in re.findall(r"\{n:(\d+),", body)]
-n = max(nums + [0]) + 1
-if n > 50: sys.exit('shelf is full')
+free = [i for i in range(1, 51) if i not in nums]   # fill the lowest empty slot, so a removed book's place is reused
+if not free: sys.exit('shelf is full')
+n = free[0]
 line = " {n:%d,names:'%s',theme:'%s',src:'/k/%s/'}" % (n, name, theme, token)
 new = (body.rstrip() + ',\n' + line) if body.strip() else line
 s = s[:m.start(1)] + new + s[m.end(1):]
