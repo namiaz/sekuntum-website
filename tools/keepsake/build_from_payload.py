@@ -31,7 +31,8 @@ for k in ('names', 'label', 'date_label', 'title', 'pull_quote', 'note', 'shelf_
     need(k)
 paras = need('paras')
 photos = need('photos')
-if not isinstance(paras, list) or not isinstance(photos, list) or len(photos) > 6: sys.exit('bad paras/photos')
+if not isinstance(paras, list) or not isinstance(photos, list): sys.exit('bad paras/photos')
+photos = photos[:4]   # the book shows 4 photos at most; extra uploads are never downloaded or saved
 
 hosts = {'storage.tally.so'} | set(filter(None, os.environ.get('KEEPSAKE_ALLOW_HOSTS', '').split(',')))
 work = tempfile.mkdtemp()

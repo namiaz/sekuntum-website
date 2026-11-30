@@ -86,7 +86,7 @@ function tallyPhotos_(id) {
       (r[i].match(/https?:\/\/[^\s,]+/g) || []).forEach((u) => urls.push(u));
     }
   });
-  return urls.slice(0, 6);
+  return urls.slice(0, 4);
 }
 
 // Tick "Remove from site" to take a published book down: deletes its page and its shelf slot.
