@@ -25,6 +25,7 @@ ROLES = [
     ('partner',      ['partner and i both agree']),
     ('minors',       ['under 18 appear']),
     ('name_display', ['show your name']),
+    ('name_display', ['name to appear']),
     ('keepsake',     ['digital keepsake']),
     ('whatsapp',     ['whatsapp']),
     ('whatsapp',     ['contact no']),
@@ -88,7 +89,7 @@ def main():
         # names: first answer whose header mentions a name, else the row number
         name = ''
         for i, h in enumerate(headers):
-            if i not in noise and any(w in h.lower() for w in ('name', 'whose', 'call you')) and 'show your name' not in h.lower() and i < len(r) and r[i].strip():
+            if i not in noise and any(w in h.lower() for w in ('name', 'whose', 'call you')) and 'show your name' not in h.lower() and 'name to appear' not in h.lower() and i < len(r) and r[i].strip():
                 name = r[i].strip(); break
         slug = slugify(name or ('story-%d' % n))
         path = os.path.join(here, 'stories', slug + '.json')
