@@ -8,7 +8,7 @@ const OWNER = 'namiaz';
 const REPO = 'sekuntum-website';
 const TALLY_TAB = '50 Stories with Sekuntum 2027';
 const TAB = 'Keepsakes';
-const C = {id:1, names:2, label:3, date:4, title:5, p1:6, p2:7, p3:8, quote:9, note:10, type:11, shelf:12, token:13, ok:14, status:15, link:16, rm:17};
+const C = {id:1, names:2, label:3, date:4, title:5, p1:6, p2:7, p3:8, quote:9, note:10, type:11, shelf:12, token:13, ok:14, status:15, link:16, rm:17, preview:18};
 const NOTE_BASE = {
   wedding: 'Thank you for letting us be part of your day. We kept your story just as you told it.',
   corporate: 'Thank you for letting us be part of your event. We kept your story just as you told it.',
@@ -23,10 +23,16 @@ function onKeepsakeEdit(e) {
   const sh = range.getSheet();
   if (sh.getName() !== TAB || range.getRow() < 2) return;
   if (range.getColumn() === C.rm && range.getValue() === true) return removeBook_(sh, range);
-  if (range.getColumn() !== C.ok || range.getValue() !== true) return;
+  if (range.getValue() !== true) return;
+  if (range.getColumn() === C.preview) return publish_(sh, range, true);
+  if (range.getColumn() === C.ok) return publish_(sh, range, false);
+}
+
+// preview = true builds the book at its private link only. Customer approved also puts it on the homepage shelf.
+function publish_(sh, range, preview) {
   const row = range.getRow();
   const fail = (msg) => { range.setValue(false); sh.getRange(row, C.status).setValue('Not built: ' + msg); };
-  const v = sh.getRange(row, 1, 1, 17).getDisplayValues()[0];
+  const v = sh.getRange(row, 1, 1, 18).getDisplayValues()[0];
   const get = (k) => String(v[C[k] - 1] || '').trim();
 
   const need = ['id', 'names', 'label', 'date', 'title', 'p1', 'quote', 'type', 'shelf'];
@@ -53,7 +59,7 @@ function onKeepsakeEdit(e) {
     slug: (get('shelf').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50)) || 'story',
     type: type, label: get('label'), names: get('names'), date_label: get('date'),
     title: get('title'), paras: [get('p1'), get('p2'), get('p3')].filter(String),
-    pull_quote: get('quote'), note: note, shelf_name: get('shelf'), photos: photos
+    pull_quote: get('quote'), note: note, shelf_name: get('shelf'), photos: photos, preview: preview
   };
 
   const res = UrlFetchApp.fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/dispatches', {
@@ -63,7 +69,7 @@ function onKeepsakeEdit(e) {
     payload: JSON.stringify({event_type: 'build-keepsake', client_payload: {story: JSON.stringify(story)}})
   });
   if (res.getResponseCode() !== 204) return fail('GitHub said ' + res.getResponseCode());
-  sh.getRange(row, C.status).setValue('Building. Live in about 3 minutes (' + new Date().toLocaleString() + ')');
+  sh.getRange(row, C.status).setValue((preview ? 'Preview building. The link works in about 3 minutes (' : 'Building. Live in about 3 minutes (') + new Date().toLocaleString() + ')');
   sh.getRange(row, C.link).setValue('https://sekuntum.my/k/' + token + '/');
 }
 

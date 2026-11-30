@@ -54,5 +54,8 @@ json.dump(story, open(sp, 'w'))
 
 env = dict(os.environ, KEEPSAKE_TOKEN=token, KEEPSAKE_OUT=os.path.join(root, 'site', 'k'))
 subprocess.check_call([sys.executable, os.path.join(here, 'build.py'), sp], env=env)
-subprocess.check_call([sys.executable, os.path.join(here, 'add_to_shelf.py'), token, p['shelf_name'], p['type']], cwd=root)
+if p.get('preview'):
+    print('preview only: not added to the shelf')
+else:
+    subprocess.check_call([sys.executable, os.path.join(here, 'add_to_shelf.py'), token, p['shelf_name'], p['type']], cwd=root)
 print('ok', token)

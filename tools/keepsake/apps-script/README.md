@@ -6,7 +6,7 @@
 2. **Script.** In the Google Sheet: Extensions > Apps Script. Paste `Code.gs` over the default file. Save.
 3. **Token in the script.** Project Settings > Script properties > Add `GH_TOKEN` = the token. Never paste it into the code.
 4. **Trigger.** Triggers (clock icon) > Add Trigger: function `onKeepsakeEdit`, event source "From spreadsheet", event type "On edit". Save and allow access.
-5. **Use.** Fill a row in the Keepsakes tab, get the customer's yes on WhatsApp, then tick **Customer approved**.
+5. **Use.** Fill a row in the Keepsakes tab. Tick **Preview** to build the book at its private link (not on the homepage) and send that link to the customer. After their yes on WhatsApp, tick **Customer approved**.
    The Status cell says what happened and the Link cell gets the book address.
 
 Ticking publishes the book to a public address, so only tick after the customer has said yes.
