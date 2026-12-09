@@ -79,6 +79,9 @@ header{position:sticky;top:0;z-index:30;background:rgba(250,246,240,.94);backdro
 header.open .menu span:first-child{transform:translateY(3.25px) rotate(45deg)}
 header.open .menu span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
 .mpanel{display:none}
+.nav nav a{white-space:nowrap}
+@media (max-width:1180px){.nav nav{gap:20px}.nav nav a:not(.btn){letter-spacing:.14em}.nav nav .new{display:none}.nav .btn{padding:14px 18px}}
+.new{display:inline-block;margin-left:7px;padding:4px 7px;border-radius:999px;background:var(--forest);color:var(--ivory);font:600 9px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;vertical-align:2px}
 
 /* hero */
 .hero{min-height:calc(100svh - 76px);display:flex;align-items:center;padding:clamp(32px,5vw,64px) 0}
@@ -479,6 +482,7 @@ footer a{margin-left:24px}
       <a class="ul" href="#designs">Designs</a>
       <a class="ul" href="#packages">Packages</a>
       <a class="ul" href="#faq">FAQ</a>
+      <a class="ul" href="snap/">Snap<span class="new">New</span></a>
       <a class="btn" href="#request">Check your date <span class="ar">→</span></a>
     </nav>
     <button class="menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mpanel"><span></span><span></span></button>
@@ -489,6 +493,7 @@ footer a{margin-left:24px}
     <a href="#designs">Designs</a>
     <a href="#packages">Packages</a>
     <a href="#faq">FAQ</a>
+    <a href="snap/">Sekuntum Snap<span class="new">New</span></a>
   </div>
 </header>
 <script>
@@ -1000,6 +1005,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contain
     <div>@sekuntum.photobooth
       <a class="ul" href="https://www.instagram.com/sekuntum.photobooth" target="_blank" rel="noopener">Instagram</a>
       <a class="ul" href="https://www.tiktok.com/@sekuntum.photobooth" target="_blank" rel="noopener">TikTok</a>
+      <a class="ul" href="snap/">Sekuntum Snap</a>
     </div>
   </div>
 </footer>
@@ -1079,9 +1085,10 @@ addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contain
   }
 
   /* ---------- floating button ---------- */
-  var fab=$('#fab'),req=$('#request'),inForm=false;
-  function fabState(){fab.classList.toggle('show',scrollY>600&&!inForm)}
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es){inForm=es[0].isIntersecting;fabState()},{threshold:.15}).observe(req)}
+  var fab=$('#fab'),req=$('#request'),inForm=false,inFoot=false;
+  function fabState(){fab.classList.toggle('show',scrollY>600&&!inForm&&!inFoot)}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){inForm=es[0].isIntersecting;fabState()},{threshold:.15}).observe(req);
+    new IntersectionObserver(function(es){inFoot=es[0].isIntersecting;fabState()}).observe(document.querySelector('footer'))}
   addEventListener('scroll',fabState,{passive:true});fabState();
 
   /* ---------- faq: one open at a time ---------- */
