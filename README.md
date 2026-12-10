@@ -3,7 +3,7 @@
 Marketing site for https://sekuntum.my (static HTML, no build step).
 
 ```
-site/     what gets published (index.html + assets/)
+site/     what gets published (index.html + assets/; snap/ only forwards to https://snap.sekuntum.my/, where Sekuntum Snap now lives)
 docs/     planning notes, never published
 design/   design notes; large originals are kept out of git
 ```
