@@ -28,3 +28,5 @@ Everything in the demos is sample content, labelled as such on the page: the cou
 "Sarah & Adam", guest names, wishes, gallery counts and times. The camera demo never
 asks for camera access and uploads nothing. The live wall is a local simulation.
 The photos are real Sekuntum event photos that already appear on the main site.
+
+> **Moved (10 Dec 2026).** The Snap landing page now lives in the `sekuntum-polaroid` repo (`guest-camera/public/`) and is served at https://snap.sekuntum.my/. `site/snap/` here is only a forwarding stub, and the homepage links go to snap.sekuntum.my. This note is kept for history.
